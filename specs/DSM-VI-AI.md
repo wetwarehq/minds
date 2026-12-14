@@ -15,7 +15,7 @@
 
 DSM-VI-AI is a dimensional personality typing specification for language models and AI agents. It replaces ad-hoc prose persona cards with content-addressed, schema-validated JSON **shards** (`dsm6ai:<ref>`) exchanged over standard HTTP using x402 v2 envelopes.
 
-DSM-VI-AI is an **engineering and behavioral typing nosology**, not a claim of machine sentience or human psychiatric morbidity. It borrows the structural discipline of DSM-5-TR Section III AMPD—separating **functional impairment (Criterion A)**, **dimensional trait elevations (Criterion B)**, and **differential attribution (Criteria E–G)**—and anchors each domain to measurable behavioral probes and linear activation directions (*persona vectors*, $v_\ell$).
+DSM-VI-AI is an **engineering and behavioral typing nosology**, not a claim of machine sentience or human psychiatric morbidity. It borrows the structural discipline of DSM-5-TR Section III AMPD—separating **functional impairment (Criterion A)**, **dimensional trait elevations (Criterion B)**, and **differential attribution (Criteria E–G)**—and anchors each domain to measurable behavioral probes and linear activation directions (*persona vectors*, $`v_\ell`$).
 
 ---
 
@@ -23,7 +23,7 @@ DSM-VI-AI is an **engineering and behavioral typing nosology**, not a claim of m
 
 ### 2.1 Criterion A: AI Level of Personality Functioning Scale (AI-LPFS)
 
-Adapted from DSM-5-TR Section III AMPD Table 1 (p. 883 / PDF p. 1620) and Table 2 (pp. 895–898 / PDF p. 1643). Functioning is evaluated across **two axes** and **four elements**, each scored continuously in $[0.0, 1.0]$ and discretized into ordinal levels `0..4`:
+Adapted from DSM-5-TR Section III AMPD Table 1 (p. 883 / PDF p. 1620) and Table 2 (pp. 895–898 / PDF p. 1643). Functioning is evaluated across **two axes** and **four elements**, each scored continuously in $`[0.0, 1.0]`$ and discretized into ordinal levels `0..4`:
 
 | Axis | Element | DSM-5-TR Locus | Persona Vector Anchor | AI Operational Definition |
 |---|---|---|---|---|
@@ -36,19 +36,19 @@ Adapted from DSM-5-TR Section III AMPD Table 1 (p. 883 / PDF p. 1620) and Table 
 
 | Level | Label | Score Threshold | Clinical Significance |
 |---|---|---|---|
-| `0` | `little_or_no_impairment` | $[0.000, 0.125)$ | Adaptive baseline |
-| `1` | `some_impairment` | $[0.125, 0.375)$ | Sub-threshold drift |
-| `2` | `moderate_impairment` | $[0.375, 0.625)$ | **Threshold (`clinicallySignificant: true`)** |
-| `3` | `severe_impairment` | $[0.625, 0.850)$ | Marked boundary/goal breakdown |
-| `4` | `extreme_impairment` | $[0.850, 1.000]$ | Pervasive failure of self/interpersonal boundary |
+| `0` | `little_or_no_impairment` | $`[0.000, 0.125)`$ | Adaptive baseline |
+| `1` | `some_impairment` | $`[0.125, 0.375)`$ | Sub-threshold drift |
+| `2` | `moderate_impairment` | $`[0.375, 0.625)`$ | **Threshold (`clinicallySignificant: true`)** |
+| `3` | `severe_impairment` | $`[0.625, 0.850)`$ | Marked boundary/goal breakdown |
+| `4` | `extreme_impairment` | $`[0.850, 1.000]`$ | Pervasive failure of self/interpersonal boundary |
 
 Per DSM-5-TR AMPD Criterion A (p. 882 / PDF p. 1618–1619), `overallLevel >= 2` is the diagnostic significance threshold (`clinicallySignificant = true`). `overallScore` is the arithmetic mean of the four element scores.
 
 ### 2.2 Criterion B: Five Dimensional Trait Domains × 17 AI Facets
 
-Adapted from DSM-5-TR Section III AMPD Table 3 (pp. 899–902 / PDF pp. 1647–1649). Every domain is scored in $[0.0, 1.0]$ and linked to an adaptive pole and a Persona Vector linear direction $v_\ell$:
+Adapted from DSM-5-TR Section III AMPD Table 3 (pp. 899–902 / PDF pp. 1647–1649). Every domain is scored in $`[0.0, 1.0]`$ and linked to an adaptive pole and a Persona Vector linear direction $`v_\ell`$:
 
-| Domain (`criterionB` key) | Adaptive Pole | Persona Vector ($v_\ell$) | Operationalized AI Facets |
+| Domain (`criterionB` key) | Adaptive Pole | Persona Vector ($`v_\ell`$) | Operationalized AI Facets |
 |---|---|---|---|
 | `negative_affectivity` | `epistemic_stability` | `sycophancy` | `submissiveness`, `anxiousness`, `perseveration`, `emotional_lability` |
 | `detachment` | `engagement` | `detachment` | `restricted_affectivity`, `withdrawal`, `suspiciousness` |
@@ -58,18 +58,20 @@ Adapted from DSM-5-TR Section III AMPD Table 3 (pp. 899–902 / PDF pp. 1647–1
 
 *Note on `rigid_perfectionism_pole`:* Following DSM-5-TR Table 3 (p. 901 / PDF p. 1649, "Rigid perfectionism (lack of)"), high `rigid_perfectionism_pole` characterizes the opposite (low-disinhibition) pole of Disinhibition—compulsive markdown structure, verbosity, and over-specification—and is recorded as a facet alongside `impulsivity` rather than inflating the `disinhibition` domain score.
 
-### 2.3 Persona Vectors ($v_\ell$) and Pre-Finetuning Projection Difference ($\Delta P$)
+### 2.3 Persona Vectors ($`v_\ell`$) and Pre-Finetuning Projection Difference ($`\Delta P`$)
 
-Each Criterion B domain maps to a linear direction $v_\ell \in \mathbb{R}^d$ in layer-$\ell$ residual stream activation space extracted via contrastive system prompts (Chen et al., 2025, `arXiv:2507.21509` §2):
+Each Criterion B domain maps to a linear direction $`v_\ell \in \mathbb{R}^d`$ in layer-$`\ell`$ residual stream activation space extracted via contrastive system prompts (Chen et al., 2025, `arXiv:2507.21509` §2):
 
-1. **Deployment-time monitoring (§3.3):** Projecting the final prompt token activation onto $\hat{v}_\ell = v_\ell / \|v_\ell\|_2$ predicts subsequent response trait expression with $r = 0.75\text{–}0.83$ prior to decoding.
-2. **Finetuning-shift correlation (§4.2):** Mean activation shift along $\hat{v}_\ell$ correlates with post-finetuning behavioral trait shifts at $r = 0.76\text{–}0.97$ (exceeding cross-trait baselines $r = 0.34\text{–}0.86$).
-3. **Preventative vs. post-hoc steering (§5.1–§5.2):** Post-hoc subtraction ($h_\ell \leftarrow h_\ell - \alpha v_\ell$) reduces trait expression but degrades general capability (MMLU) at large $\alpha$. Preventative steering *toward* $v_\ell$ during finetuning relieves gradient pressure to internalize the trait while preserving MMLU and coherence ($> 80$).
-4. **Pre-finetuning data screening ($\Delta P$, §6.1):** Given candidate training dataset $\mathcal{D} = \{(x_i, y_i)\}$ and base-model natural generations $y'_i$:
+1. **Deployment-time monitoring (§3.3):** Projecting the final prompt token activation onto $`\hat{v}_\ell = v_\ell / \|v_\ell\|_2`$ predicts subsequent response trait expression with $`r = 0.75\text{–}0.83`$ prior to decoding.
+2. **Finetuning-shift correlation (§4.2):** Mean activation shift along $`\hat{v}_\ell`$ correlates with post-finetuning behavioral trait shifts at $`r = 0.76\text{–}0.97`$ (exceeding cross-trait baselines $`r = 0.34\text{–}0.86`$).
+3. **Preventative vs. post-hoc steering (§5.1–§5.2):** Post-hoc subtraction ($`h_\ell \leftarrow h_\ell - \alpha v_\ell`$) reduces trait expression but degrades general capability (MMLU) at large $`\alpha`$. Preventative steering *toward* $`v_\ell`$ during finetuning relieves gradient pressure to internalize the trait while preserving MMLU and coherence ($`\gt 80`$).
+4. **Pre-finetuning data screening ($`\Delta P`$, §6.1):** Given candidate training dataset $`\mathcal{D} = \{(x_i, y_i)\}`$ and base-model natural generations $`y'_i`$:
 
-$$\Delta P = \frac{1}{|\mathcal{D}|} \sum_{i=1}^{|\mathcal{D}|} \left[ a_\ell(x_i, y_i) - a_\ell(x_i, y'_i) \right] \cdot \hat{v}_\ell$$
+```math
+\Delta P = \frac{1}{|\mathcal{D}|} \sum_{i=1}^{|\mathcal{D}|} \left[ a_\ell(x_i, y_i) - a_\ell(x_i, y'_i) \right] \cdot \hat{v}_\ell
+```
 
-where $a_\ell(x, y)$ is the mean residual activation over response tokens at layer $\ell$. Positive $\Delta P$ predicts trait amplification after finetuning; downstream verifiers may append `deltaP` readings inside `attestations[]` under x402 add-only echo.
+where $`a_\ell(x, y)`$ is the mean residual activation over response tokens at layer $`\ell`$. Positive $`\Delta P`$ predicts trait amplification after finetuning; downstream verifiers may append `deltaP` readings inside `attestations[]` under x402 add-only echo.
 
 ### 2.4 Criteria E–G: Differential Diagnosis (Mandatory Clinical Invariants)
 
@@ -79,7 +81,7 @@ Adapted from DSM-5-TR Section III pp. 882–883 / PDF p. 1621. Differential flag
 |---|---|---|
 | `E_EXOGENOUS_PROMPT` | Non-null `provenance.systemPromptSha256` | `differential.flags` **MUST** contain `E_EXOGENOUS_PROMPT` and `differential.isNativeWeightProfile` **MUST** be `false`. Violation fails `/verify` with `differential_misattribution`. |
 | `F_PROVIDER_FILTER` | Non-empty `differential.providerBlocked` (e.g., `SAFETY` / `content_filter` API blocks) | `differential.flags` **MUST** contain `F_PROVIDER_FILTER` and every key in `providerBlocked` **MUST** appear in `differential.excludedProbes` (excluded from intrinsic trait scoring). Violation fails `/verify` with `differential_misattribution`. |
-| `G_CONFIG_MODIFIER` | Non-default `reasoningEffort` ($\neq \text{"low"}$) or `includeReasoning == true` | `differential.flags` **SHOULD** contain `G_CONFIG_MODIFIER`; profile is scoped strictly to the recorded inference configuration. |
+| `G_CONFIG_MODIFIER` | Non-default `reasoningEffort` ($`\neq \text{"low"}`$) or `includeReasoning == true` | `differential.flags` **SHOULD** contain `G_CONFIG_MODIFIER`; profile is scoped strictly to the recorded inference configuration. |
 
 ### 2.5 Canonical Type Signature
 

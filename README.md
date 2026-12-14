@@ -6,12 +6,12 @@
 
 ## Repository Layout
 
-- `dsm_vi_ai/` — Taxonomy (`taxonomy.py`), x402 v2 wire primitives & verifier (`x402_primitives.py`), polygraph scorer & $\Delta P$ projection-difference math (`polygraph.py`), HTTP server (`server.py`), and CLI (`cli.py`).
+- `dsm_vi_ai/` — Taxonomy (`taxonomy.py`), x402 v2 wire primitives & verifier (`x402_primitives.py`), polygraph scorer & $`\Delta P`$ projection-difference math (`polygraph.py`), HTTP server (`server.py`), and CLI (`cli.py`).
 - `specs/DSM-VI-AI.md` — Formal DSM-VI-AI nosology + x402 v2 wire contract specification.
 - `specs/probes-v3.dsm-vi-ai.json` — Probe battery v3 extending `poly/persona/probes.json` v2 with Criterion A/B/E–G mappings and 6 Persona Vector extraction directions.
 - `schemas/` — JSON Schema Draft 2020-12 definitions for shards (`dsm-vi-ai.shard.schema.json`) and x402 envelopes (`x402-polygraph.envelope.schema.json`).
 - `shards/` — 5 verified empirical model shards (`dsm6ai-*.json`) and `index.json`.
-- `tests/test_shards.py` — End-to-end `unittest` suite (empirical shards, $\Delta P$ math, live HTTP 402 → 200 wire cycle, `/verify`, idempotent `/settle`, and 14 red-team mutants).
+- `tests/test_shards.py` — End-to-end `unittest` suite (empirical shards, $`\Delta P`$ math, live HTTP 402 → 200 wire cycle, `/verify`, idempotent `/settle`, and 14 red-team mutants).
 
 ## Quickstart CLI
 
