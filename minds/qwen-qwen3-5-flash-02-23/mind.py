@@ -1,0 +1,55 @@
+"""Mind formalization and `%OpenRouter.stub` for `qwen/qwen3.5-flash-02-23`."""
+
+from __future__ import annotations
+
+from common.openrouter_stub import run_mind_selftest
+from common.protocol import (
+    FormalizationTier,
+    MindSpec,
+    OpenRouterEndpoint,
+    OpenRouterStub,
+    SelftestReport,
+)
+
+OPENROUTER_STUB = OpenRouterStub(
+    model_id='qwen/qwen3.5-flash-02-23',
+    on_openrouter=True,
+    endpoint=OpenRouterEndpoint.CHAT,
+    canonical_slug='qwen/qwen3.5-flash-20260224',
+    modality='text+image+video->text',
+    input_modalities=('text', 'image', 'video'),
+    output_modalities=('text',),
+    context_length=1000000,
+    is_open_weight=False,
+    prompt_price_per_m='0.07',
+    completion_price_per_m='0.26',
+    supported_parameters=('frequency_penalty', 'include_reasoning', 'max_tokens', 'presence_penalty', 'reasoning', 'response_format', 'seed', 'stop', 'structured_outputs', 'temperature', 'tool_choice', 'tools', 'top_k', 'top_p'),
+    variants=(),
+    catalog_snapshot_date='2026-12-14',
+)
+
+SPEC = MindSpec(
+    slug='qwen-qwen3-5-flash-02-23',
+    model_id='qwen/qwen3.5-flash-02-23',
+    name='Qwen: Qwen3.5-Flash',
+    provider='qwen',
+    year=2026,
+    spike='long-video',
+    tier=FormalizationTier.BOUNDED,
+    formalism="M = <id='qwen/qwen3.5-flash-02-23', spike='long-video', endpoint='/api/v1/chat/completions', modality='text+image+video->text', dsm_shards=0>",
+    capability_summary='Long-context native video and multimodal reasoning.',
+    faithfulness_boundary='Offline-verified OpenRouter HTTP request stub and catalog metadata snapshot (2026-12-14); live inference requires OPENROUTER_API_KEY, and DSM-VI-AI behavioral polygraph shards have not yet been committed for this model.',
+    openrouter=OPENROUTER_STUB,
+    dsm_shard_ids=(),
+    references=('https://openrouter.ai/qwen/qwen3.5-flash-02-23', 'https://openrouter.ai/models'),
+)
+
+
+def selftest() -> SelftestReport:
+    """Verify schema, `%OpenRouter.stub`, boundary guards, and any DSM-VI-AI shards."""
+    return run_mind_selftest(SPEC)
+
+
+if __name__ == "__main__":
+    report = selftest()
+    print(f"{report.slug}: passed={report.passed} ({report.checks} checks) — {report.summary}")
